@@ -1,0 +1,107 @@
+cabal-version: 2.2
+
+-- This file has been generated from package.yaml by hpack version 0.36.0.
+--
+-- see: https://github.com/sol/hpack
+
+name:           GlaDos
+version:        0.1.0.0
+description:    Please see the README on GitHub at <https://github.com/DuzakhNX/GlaDos_Mirror.git>
+homepage:       https://github.com/githubuser/GlaDos#readme
+bug-reports:    https://github.com/githubuser/GlaDos/issues
+author:         Bilal, Boubacar, Espoir && Loïs
+maintainer:     lois.adonon@epitech.eu
+copyright:      2024-Haskell Group
+license:        BSD-3-Clause
+license-file:   LICENSE
+build-type:     Simple
+extra-source-files:
+    README.md
+    CHANGELOG.md
+
+source-repository head
+  type: git
+  location: https://github.com/githubuser/GlaDos
+
+library
+  exposed-modules:
+      COMPILER.Args
+      COMPILER.AstToInstructions
+      COMPILER.DataType
+      COMPILER.GladosVM
+      COMPILER.Parser
+      COMPILER.SexprToAst
+      COMPILER.WriteByte
+      LISP.DataType
+      LISP.Evaluation.Builtins
+      LISP.Evaluation.Lambdas
+      LISP.Interpreter
+      LISP.Parser
+      LISP.SExprToAst
+  other-modules:
+      Paths_GlaDos
+  autogen-modules:
+      Paths_GlaDos
+  hs-source-dirs:
+      src
+  ghc-options: -Wall -Wcompat -Widentities -Wincomplete-record-updates -Wincomplete-uni-patterns -Wmissing-export-lists -Wmissing-home-modules -Wpartial-fields -Wredundant-constraints
+  build-depends:
+      base >=4.7 && <5
+    , binary >=0.8
+    , bytestring >=0.12
+    , containers >=0.6.8
+    , hspec
+    , parsec
+  default-language: Haskell2010
+
+executable GlaDos-exe
+  main-is: Main.hs
+  other-modules:
+      Paths_GlaDos
+  autogen-modules:
+      Paths_GlaDos
+  hs-source-dirs:
+      app
+  ghc-options: -Wall -Wcompat -Widentities -Wincomplete-record-updates -Wincomplete-uni-patterns -Wmissing-export-lists -Wmissing-home-modules -Wpartial-fields -Wredundant-constraints -threaded -rtsopts -with-rtsopts=-N
+  build-depends:
+      GlaDos
+    , base >=4.7 && <5
+    , binary >=0.8
+    , bytestring >=0.12
+    , containers >=0.6.8
+    , hspec
+    , parsec
+  default-language: Haskell2010
+
+test-suite GlaDos-test
+  type: exitcode-stdio-1.0
+  main-is: Spec.hs
+  other-modules:
+      ArgsSpec
+      AstToInstructionsSpec
+      BuiltinsSpec
+      CompilerParserSpec
+      CompilerSExprToAstSpec
+      COMPILERSpec
+      InterpreterSpec
+      LambdasSpec
+      LISPSpec
+      ParserSpec
+      SExprToAstSpec
+      WriteByteSpec
+      Paths_GlaDos
+  autogen-modules:
+      Paths_GlaDos
+  hs-source-dirs:
+      test
+  ghc-options: -Wall -Wcompat -Widentities -Wincomplete-record-updates -Wincomplete-uni-patterns -Wmissing-export-lists -Wmissing-home-modules -Wpartial-fields -Wredundant-constraints -threaded -rtsopts -with-rtsopts=-N
+  build-depends:
+      GlaDos
+    , base >=4.7 && <5
+    , binary >=0.8
+    , bytestring >=0.12
+    , containers >=0.6.8
+    , hspec
+    , parsec
+  buildable: True
+  default-language: Haskell2010

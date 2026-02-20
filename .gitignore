@@ -1,0 +1,17 @@
+.stack-work/
+*~
+Commentaire.hs
+*.hi
+*.o
+*.scm
+data
+Main
+glados
+.vscode/
+
+# Secrets / temp
+tmp
+*.key
+*.pem
+.env
+

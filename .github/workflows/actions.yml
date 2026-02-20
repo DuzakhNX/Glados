@@ -1,0 +1,65 @@
+name: CI
+run-name: Running tests before deployment 🚀
+on:
+  push:
+    branches:
+      - '**'
+  pull_request:
+    branches:
+      - '**'
+
+env:
+    REPOSITORY_MIRROR: "git@github.com:EpitechPromo2027/B-FUN-500-COT-5-2-glados-lois.adonon.git"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          make
+          if [ $? -ne 0 ]; then
+            echo "Build failed"
+            exit 1
+          fi
+
+  tests:
+    needs: build
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          make tests_run
+
+  push:
+    needs: tests
+    runs-on: ubuntu-latest
+    if: ${{ github.event_name == 'push' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: pixta-dev/repository-mirroring-action@v1
+        with:
+            target_repo_url: ${{ env.REPOSITORY_MIRROR }}
+            ssh_private_key: ${{ secrets.GIT_SSH_PRIVATE_KEY }}
+
+
+  pull_request:
+    if: ${{ github.event_name == 'pull_request' }}
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check branchs names
+        run: |
+          source=${{ github.event.pull_request.head.ref }}
+          target=${{ github.event.pull_request.base.ref }}
+          if [ $source == $target ]; then
+            echo "Branches can't be the same for the pull request"
+            exit 1
+          fi
+          if [ "$target" == "main" ] && [[ "$source" != "Release"* ]]; then
+            echo "You can't merge into main from a branch that is not a release branch"
+            exit 1
+          fi
